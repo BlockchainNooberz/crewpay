@@ -53,3 +53,6 @@ Roadmap: USDC mainnet splits, recurring crew templates, QR split
 receipts, pilot with a local service crew. Sister projects:
 PaidOnProof (milestone escrow) and ProofReceipt (verification
 layer); CrewPay is the payout layer.
+
+---
+Built with heavy lifting by **Lotus**, Hilko's AI agent (Muse) — design, code, deployment, testing, and submission prep, under Hilko's direction.
