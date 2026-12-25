@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrewPay Splitter — verify a crew split</title>
+<style>body{font-family:system-ui;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+input{width:100%;padding:.6rem;font-family:monospace}button{padding:.6rem 1.2rem;margin-top:.5rem}
+pre{background:#111;color:#eee;padding:1rem;overflow:auto;border-radius:8px}.ok{color:#0a7d2c}.bad{color:#b00020}
+code{word-break:break-all}</style>
+</head><body>
+<h1>CrewPay Splitter verifier</h1>
+<p>One payment, split to the whole crew by percentage — atomically, on Stellar.
+Paste a Stellar <b>testnet</b> split transaction hash. We fetch it from Horizon
+and list every payment operation: who got paid, how much, in one all-or-nothing
+transaction. No account, no trust in a screenshot.</p>
+<input id="tx" placeholder="64-char split transaction hash">
+<button onclick="verify()">Verify split</button>
+<div id="out"></div>
+<script>
+async function verify(){
+  const h=document.getElementById('tx').value.trim().toLowerCase(), out=document.getElementById('out');
+  if(!/^[0-9a-f]{64}$/.test(h)){out.innerHTML='<p class="bad">Not a 64-char hex hash.</p>';return;}
+  out.textContent='Fetching from Horizon testnet…';
+  try{
+    const tx=await (await fetch('https://horizon-testnet.stellar.org/transactions/'+h)).json();
+    if(tx.status===404) throw new Error('Transaction not found on testnet');
+    const ops=await (await fetch(tx._links.operations.href+'?limit=200')).json();
+    const pays=ops._embedded.records.filter(o=>o.type==='payment');
+    const total=pays.reduce((a,o)=>a+parseFloat(o.amount),0);
+    const rows=pays.map(o=>`<li><code>${o.to}</code> — <b>${o.amount} ${o.asset_type==='native'?'XLM':o.asset_code}</b> (${total?(100*parseFloat(o.amount)/total).toFixed(1):0}%)</li>`).join('');
+    const memo=tx.memo_type==='hash'?[...atob(tx.memo)].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join(''):(tx.memo||'—');
+    out.innerHTML=`<p class="${tx.successful?'ok':'bad'}">${tx.successful?'✓ Successful':'✗ Failed'} · ledger ${tx.ledger} · ${tx.created_at}</p>
+    <p>Employer: <code>${tx.source_account}</code><br>Split-plan hash (memo): <code>${memo}</code></p>
+    <p>Crew payments (total ${total}):</p><ul>${rows||'<li>none</li>'}</ul>
+    <p><a href="https://stellar.expert/explorer/testnet/tx/${h}" target="_blank">View on Stellar Expert</a></p>`;
+  }catch(e){out.innerHTML='<p class="bad">'+e.message+'</p>';}
+}
+</script></body></html>

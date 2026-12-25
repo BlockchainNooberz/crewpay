@@ -1,0 +1,37 @@
+{
+  "network": "stellar-testnet",
+  "plan": {
+    "id": "CP-DEMO-001",
+    "job": "80 sq ft wall mural (example)",
+    "total": "2800",
+    "asset": "XLM (testnet stand-in for USDC)",
+    "splits": [
+      {
+        "role": "Lead operator",
+        "percent": 50,
+        "account": "GCSUAKCU7WOTEOXIIZU64EO4B27P3TU4FKWX5TX7FWAJWMI7OTIMXZOF",
+        "amount": "1400"
+      },
+      {
+        "role": "Artist / outreach",
+        "percent": 30,
+        "account": "GCNC535QQEOFXBKALDJHU4BWE4LTRN4J5YQBE752D54HLTRPCVIBF7PL",
+        "amount": "840"
+      },
+      {
+        "role": "Driver / prep",
+        "percent": 20,
+        "account": "GD5C2TT4SNQJY6EAD46C77RUU3KTZVCCKASDIBKK3URC7HWTI45TTO7M",
+        "amount": "560"
+      }
+    ]
+  },
+  "plan_sha256": "3978aeedfbf88ff79c5628b6c7df51437fad8a18f9faf5da6bfeb70648049b7a",
+  "employer_account": "GBV24EO2XT2PU7DBBAO4KMJ32PCU4FZTS7JZM4HYVOEOOKXMI7I6AP73",
+  "anchor_tx": "b5237789594ab77a0380d579e9733297e223dfa5cf4322faba56180600dd00f0",
+  "split_tx": "09594bbf5b73e12f396f0cb45f11d97a0f9daa90afb9b4cff5b9d77d6f2510c3",
+  "explorer": [
+    "https://stellar.expert/explorer/testnet/tx/b5237789594ab77a0380d579e9733297e223dfa5cf4322faba56180600dd00f0",
+    "https://stellar.expert/explorer/testnet/tx/09594bbf5b73e12f396f0cb45f11d97a0f9daa90afb9b4cff5b9d77d6f2510c3"
+  ]
+}
